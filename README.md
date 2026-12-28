@@ -17,9 +17,19 @@
 
 ## 环境要求
 
-- DeepSeek Harness（DSH）**0.3.0-rc.4** 或兼容的 `^0.3.0-rc.4` 版本（见 `package.json` 的 `engines.dsh`）。
+- DeepSeek Harness（DSH）**0.1.7-rc.2 至 0.4.x**（含最新 **0.4.0-rc.1**）；`package.json` 中 `engines.dsh` 为 `>=0.1.7-rc.2 <0.5.0-0`。
+  - 已对照以下版本的插件管理器、客户端槽位与主题接口：**0.1.7-rc.2、0.2.2-rc.5、0.3.0-rc.4、0.4.0-rc.1**。
+  - 当前在 0.3.0-rc.4 运行环境验证；其他版本如遇问题欢迎反馈。
 - 使用 DSH 的 Web GUI 和插件管理器。
 - 无需构建、无需额外 npm 依赖：仓库根目录就是可安装的 DSH 插件包。
+
+### 兼容性说明
+
+- 覆盖 0.1.x / 0.2.x / 0.3.x / 0.4.x 主线；`0.5.0` 及以后版本尚未验证，因此暂不声明兼容。
+- 插件列表使用 `listPlugins()` 与 `listBundles()` 的跨版本公共字段；对 `BundleInfo.availability` 等较新字段做了缺省兼容，在 0.1.x 返回的旧结构上同样可工作。
+- DSH 0.4（Cordis 4.3）将关联服务键从 `remote.pluginManager` 改为 `remote:pluginManager`；本插件同时兼容新旧服务键，属性访问仍使用 `ctx.remote.pluginManager`。
+- 0.1.x / 0.2.x 的客户端为 React 18，0.2.3+ / 0.4.x 为 React 19；插件只使用两代版本通用的 React hooks。
+- 0.2.1-alpha.3 之前的 DSH 不检查 `engines.dsh`；之后的版本按上述范围检查。
 
 ## 安装
 
@@ -171,5 +181,4 @@ dsh-plugin-profiles/
 
 - 如果未来要修改包名，必须同时更新 `package.json` 的 `name`、`cordis.patch.yml` 中的 `name`，以及 `client.js` 中 `window.__ModuleLoader__.load` 的 `id`。
 - 提交前建议运行 `git status` 确认没有提交 `node_modules/`、日志或本地配置文件（`.gitignore` 已包含这些规则）。
-
 

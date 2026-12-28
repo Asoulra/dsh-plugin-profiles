@@ -510,15 +510,38 @@ window.__ModuleLoader__.load({
 
     let activeCtx = null;
 
+    // DSH <= 0.3 exposes the namespace as the dotted service `remote.pluginManager`;
+    // DSH 0.4 (Cordis 4.3) registers associated services with `:`. Cordis 4.3
+    // normalizes the dotted inject key, and this getter also accepts both forms
+    // through ctx.get as a fallback.
+    function getPluginManager(ctx) {
+      if (!ctx) return null;
+      try {
+        const fromRemote = ctx.remote && ctx.remote.pluginManager;
+        if (fromRemote) return fromRemote;
+      } catch {
+        // Property access may be gated by the host Cordis version.
+      }
+      try {
+        if (typeof ctx.get === 'function') {
+          return ctx.get('remote:pluginManager') || ctx.get('remote.pluginManager') || null;
+        }
+      } catch {
+        // Service lookup is unavailable; report it through the normal error path.
+      }
+      return null;
+    }
+
     async function fetchInventory() {
-      const ctx = activeCtx;
-      const pm = ctx && ctx.remote && ctx.remote.pluginManager;
+      const pm = getPluginManager(activeCtx);
       if (!pm) {
         throw new Error('插件管理器不可用（请刷新页面后重试）');
       }
       const [pluginAnswer, bundleAnswer] = await Promise.all([
         pm.listPlugins(),
-        pm.listBundles({}),
+        // DSH 0.1.x–0.2.x define listBundles() with no parameter; the options
+        // argument is optional in 0.3/0.4, so omit it for compatibility with all.
+        pm.listBundles(),
       ]);
       if (!pluginAnswer || !pluginAnswer.ok) {
         throw new Error('读取插件列表失败：' + ((pluginAnswer && pluginAnswer.error && pluginAnswer.error.message) || '未知错误'));
@@ -650,7 +673,7 @@ window.__ModuleLoader__.load({
       };
 
       const handleActivate = async (profileId) => {
-        const pm = activeCtx && activeCtx.remote && activeCtx.remote.pluginManager;
+        const pm = getPluginManager(activeCtx);
         if (!pm) {
           setError('插件管理器不可用（请刷新页面后重试）');
           return;
@@ -1312,6 +1335,8 @@ window.__ModuleLoader__.load({
     }
 
     return {
+      // Dotted associated key works on DSH 0.1.7–0.3; Cordis 4.3 in DSH 0.4
+      // normalizes it to the new `remote:pluginManager` form.
       inject: ['slots', 'remote', 'remote.pluginManager'],
       apply(ctx) {
         activeCtx = ctx;

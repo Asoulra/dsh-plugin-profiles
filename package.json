@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-plugin-profiles",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Plugin Profiles (插件配置集): create, switch, inherit and save named plugin profiles for DeepSeek Harness.",
   "license": "UNLICENSED",
   "private": true,
@@ -36,7 +36,7 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": ">=0.1.7-rc.2 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
