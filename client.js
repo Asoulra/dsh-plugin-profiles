@@ -532,6 +532,24 @@ window.__ModuleLoader__.load({
       return null;
     }
 
+    async function listBundlesCompat(pm) {
+      // DSH 0.3/0.4 generate `listBundles(options?)` as a one-position remote
+      // method and their client gateway enforces the argument count even though
+      // the Host accepts undefined. DSH 0.1/0.2 expose it with zero parameters
+      // and reject an extra argument. Try the modern form and fall back only
+      // when the client rejects the call at that arity boundary.
+      try {
+        const answer = await pm.listBundles({});
+        if (answer && answer.ok) return answer;
+        const message = (answer && answer.error && answer.error.message) || '';
+        if (!/expected \d+.*argument\(s\)/i.test(message)) return answer;
+      } catch (e) {
+        const message = (e && e.message) || String(e);
+        if (!/expected \d+.*argument\(s\)/i.test(message)) throw e;
+      }
+      return pm.listBundles();
+    }
+
     async function fetchInventory() {
       const pm = getPluginManager(activeCtx);
       if (!pm) {
@@ -539,9 +557,7 @@ window.__ModuleLoader__.load({
       }
       const [pluginAnswer, bundleAnswer] = await Promise.all([
         pm.listPlugins(),
-        // DSH 0.1.x–0.2.x define listBundles() with no parameter; the options
-        // argument is optional in 0.3/0.4, so omit it for compatibility with all.
-        pm.listBundles(),
+        listBundlesCompat(pm),
       ]);
       if (!pluginAnswer || !pluginAnswer.ok) {
         throw new Error('读取插件列表失败：' + ((pluginAnswer && pluginAnswer.error && pluginAnswer.error.message) || '未知错误'));

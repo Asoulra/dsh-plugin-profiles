@@ -27,6 +27,7 @@
 
 - 覆盖 0.1.x / 0.2.x / 0.3.x / 0.4.x 主线；`0.5.0` 及以后版本尚未验证，因此暂不声明兼容。
 - 插件列表使用 `listPlugins()` 与 `listBundles()` 的跨版本公共字段；对 `BundleInfo.availability` 等较新字段做了缺省兼容，在 0.1.x 返回的旧结构上同样可工作。
+- `listBundles()` 在 DSH 0.1/0.2 为无参数方法，在 0.3/0.4 的远程客户端中需要传入一个 `options` 参数位；插件优先按新版传入 `{}`，若旧版以参数个数错误拒绝，则自动改用无参调用。
 - DSH 0.4（Cordis 4.3）将关联服务键从 `remote.pluginManager` 改为 `remote:pluginManager`；本插件同时兼容新旧服务键，属性访问仍使用 `ctx.remote.pluginManager`。
 - 0.1.x / 0.2.x 的客户端为 React 18，0.2.3+ / 0.4.x 为 React 19；插件只使用两代版本通用的 React hooks。
 - 0.2.1-alpha.3 之前的 DSH 不检查 `engines.dsh`；之后的版本按上述范围检查。
@@ -181,4 +182,3 @@ dsh-plugin-profiles/
 
 - 如果未来要修改包名，必须同时更新 `package.json` 的 `name`、`cordis.patch.yml` 中的 `name`，以及 `client.js` 中 `window.__ModuleLoader__.load` 的 `id`。
 - 提交前建议运行 `git status` 确认没有提交 `node_modules/`、日志或本地配置文件（`.gitignore` 已包含这些规则）。
-
