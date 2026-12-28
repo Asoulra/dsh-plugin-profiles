@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Plugin Profiles",
+    "description": "Create named groups of plugins (profiles) and switch between them, like VSCode profiles. Supports profile inheritance and bulk enable/disable of plugins.",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Plugin Profiles"
+  }
+}

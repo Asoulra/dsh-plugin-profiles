@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "插件配置集",
+    "description": "创建命名的插件配置集（配置文件）并在它们之间切换，类似 VSCode 的配置文件功能。支持配置继承和批量启用/禁用插件。",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "settings": {
+    "title": "插件配置集"
+  }
+}
