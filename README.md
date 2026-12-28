@@ -172,11 +172,4 @@ dsh-plugin-profiles/
 - 如果未来要修改包名，必须同时更新 `package.json` 的 `name`、`cordis.patch.yml` 中的 `name`，以及 `client.js` 中 `window.__ModuleLoader__.load` 的 `id`。
 - 提交前建议运行 `git status` 确认没有提交 `node_modules/`、日志或本地配置文件（`.gitignore` 已包含这些规则）。
 
-## 相关链接
 
-- 仓库主页：<https://github.com/Asoulra/dsh-plugin-profiles>
-- 问题反馈：<https://github.com/Asoulra/dsh-plugin-profiles/issues>
-
-## License
-
-本仓库目前未附带开源许可证文件。
