@@ -1,4 +1,4 @@
-# 插件配置集 · Plugin Profiles
+# 插件配置集 · Plugin Profiles(为AI生成)
 
 为 DeepSeek Harness（DSH）提供类似 VSCode「配置文件」的功能：把插件分成命名的配置集（例如「视频剪辑」「代码开发」「办公」），在不同用途之间一键切换。
 
